@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A STARS — Corporate Brand Kit &amp; Templates</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .bk-hero { padding: 124px 0 54px; border-bottom: 1px solid var(--border-dark); background: linear-gradient(180deg, #111A2E 0%, var(--bg-dark) 100%); }
+    .bk-hero h1 { margin: 16px 0 12px; font-size: clamp(2rem, 3.8vw, 2.8rem); line-height: 1.14; color: #FFFFFF; }
+    .bk-section { padding: 60px 0; border-bottom: 1px solid var(--border-dark); }
+    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .swatch { background: var(--surface-dark); border: 1px solid var(--border-dark); border-radius: 10px; overflow: hidden; cursor: pointer; transition: border-color 0.16s ease; }
+    .swatch:hover { border-color: #64748B; }
+    .swatch-color { height: 88px; }
+    .swatch-info { padding: 14px; }
+    .swatch-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; color: #FFFFFF; }
+    .swatch-hex { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-light); }
+    .swatch-use { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .logo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .logo-tile { border-radius: 10px; overflow: hidden; border: 1px solid var(--border-dark); display: flex; flex-direction: column; }
+    .logo-stage { height: 176px; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .logo-stage--dark { background: #0F172A; }
+    .logo-stage--frost { background: #F8F9FB; }
+    .logo-stage img { max-height: 112px; width: auto; object-fit: contain; }
+    .logo-cap { padding: 12px 14px; background: var(--surface-dark); font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .logo-cap a { color: var(--accent-light); font-weight: 600; }
+
+    .copy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .copy-card { background: var(--surface-dark); border: 1px solid var(--border-dark); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .copy-card pre { margin: 0; white-space: pre-wrap; font-family: var(--font-en); font-size: 0.88rem; color: var(--text-secondary); background: var(--bg-dark-deep); border: 1px solid var(--border-dark); padding: 16px; border-radius: 8px; line-height: 1.65; }
+    .copy-card pre.mono-pre { font-family: var(--font-mono); font-size: 0.78rem; color: #CBD5E1; max-height: 260px; overflow: auto; }
+
+    /* Corporate 4:5 (1080x1350 aspect) Slide Previews */
+    .slides-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .slide {
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      padding: 28px;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      border: 1px solid var(--border-dark-strong);
+    }
+    .slide--dark { background: #0F172A; color: #F8FAFC; }
+    .slide--frost { background: #F8F9FB; color: #0F172A; border-color: #CBD5E1; }
+    .slide-bar { position: absolute; top: 0; inset-inline: 0; height: 4px; background: #1D4ED8; }
+    .slide-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; position: relative; z-index: 2; }
+    .slide-num { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.6; }
+    .slide-body { position: relative; z-index: 2; margin: 22px 0; }
+    .slide h3 { margin: 0 0 12px; font-size: 1.44rem; line-height: 1.24; }
+    .slide h3.ar { font-family: var(--font-ar); direction: rtl; text-align: right; font-size: 1.38rem; line-height: 1.42; }
+    .slide p { margin: 0; font-size: 0.87rem; opacity: 0.82; line-height: 1.55; }
+    .slide-mini-cards { display: grid; gap: 10px; margin-top: 14px; }
+    .slide-mini-card { padding: 12px 14px; border-radius: 8px; font-size: 0.8rem; border: 1px solid #CBD5E1; background: #FFFFFF; color: #475569; }
+    .slide-mini-card strong { display: block; color: #0F172A; margin-bottom: 2px; font-size: 0.84rem; }
+    .slide-mini-card--dark { background: #0F172A; border-color: #334155; color: #CBD5E1; }
+    .slide-mini-card--dark strong { color: #FFFFFF; }
+    .slide-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-dark); font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.78; position: relative; z-index: 2; }
+    .slide--frost .slide-foot { border-top-color: #CBD5E1; }
+    .slide-foot img { width: 19px; height: 19px; object-fit: contain; }
+    .slide-big { font-size: 3.1rem; font-weight: 700; font-family: var(--font-mono); line-height: 1; margin-bottom: 12px; color: #93C5FD; }
+
+    .banner-preview { border-radius: 10px; overflow: hidden; border: 1px solid var(--border-dark); margin-top: 14px; }
+    .banner-preview img { width: 100%; height: auto; display: block; }
+    .banner-grid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 20px; align-items: start; }
+
+    @media (max-width: 960px) {
+      .swatches, .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .copy-grid, .banner-grid { grid-template-columns: 1fr; }
+      .slides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .swatches, .logo-grid, .slides-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-light.png" alt="A STARS" />
+        <span>A STARS</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="index.html">← Back to Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bk-hero">
+      <div class="container">
+        <span class="pill">Corporate Brand System · v3.0</span>
+        <h1>A STARS Brand Kit &amp; Social Templates</h1>
+        <p class="section-lead">Restrained, institutional, executive-grade identity across Website, LinkedIn, Instagram &amp; Educational PDFs. Zero neon — pure credibility.</p>
+      </div>
+    </section>
+
+    <!-- COLORS -->
+    <section class="bk-section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div>
+            <span class="pill">01 / Color Palette</span>
+            <h2>Brand Colors (click any swatch to copy HEX)</h2>
+          </div>
+        </div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <!-- LOGO & ASSETS -->
+    <section class="bk-section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div>
+            <span class="pill">02 / Logo &amp; Profile Pack</span>
+            <h2>Monochrome transparent logos &amp; matte avatars</h2>
+          </div>
+        </div>
+        <div class="logo-grid">
+          <div class="logo-tile">
+            <div class="logo-stage logo-stage--dark"><img src="assets/logo-light.png" alt="Light logo"></div>
+            <div class="logo-cap"><span>logo-light.png</span><a href="assets/logo-light.png" download>Download</a></div>
+          </div>
+          <div class="logo-tile">
+            <div class="logo-stage logo-stage--frost"><img src="assets/logo-dark.png" alt="Dark logo"></div>
+            <div class="logo-cap"><span>logo-dark.png</span><a href="assets/logo-dark.png" download>Download</a></div>
+          </div>
+          <div class="logo-tile">
+            <div class="logo-stage logo-stage--dark" style="padding:0;"><img src="assets/avatar-dark.png" style="max-height:100%;width:100%;object-fit:cover;" alt="Avatar Dark"></div>
+            <div class="logo-cap"><span>avatar-dark.png</span><a href="assets/avatar-dark.png" download>Download</a></div>
+          </div>
+          <div class="logo-tile">
+            <div class="logo-stage logo-stage--frost" style="padding:0;"><img src="assets/avatar-light.png" style="max-height:100%;width:100%;object-fit:cover;" alt="Avatar Light"></div>
+            <div class="logo-cap"><span>avatar-light.png</span><a href="assets/avatar-light.png" download>Download</a></div>
+          </div>
+        </div>
+
+        <div class="banner-grid" style="margin-top:26px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:0.84rem;color:var(--muted);">
+              <span>LinkedIn Banner (1584×396 — left safe-zone kept clear for avatar)</span>
+              <a href="banner.png" download style="color:var(--accent-light);font-weight:600;white-space:nowrap;">Download PNG</a>
+            </div>
+            <div class="banner-preview"><img src="banner.png" alt="LinkedIn Banner"></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:0.84rem;color:var(--muted);">
+              <span>Website OG Share Card (1200×630)</span>
+              <a href="og-image.png" download style="color:var(--accent-light);font-weight:600;white-space:nowrap;">Download PNG</a>
+            </div>
+            <div class="banner-preview"><img src="og-image.png" alt="OG Image"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 SOCIAL TEMPLATES -->
+    <section class="bk-section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div>
+            <span class="pill">03 / Carousel System</span>
+            <h2>5 Reusable Editorial Templates (4:5 · 1080×1350)</h2>
+            <p class="section-lead">Alternate Matte Executive Navy covers with clean Off-White Paper explanation slides for an authoritative Instagram grid and print-ready LinkedIn PDFs.</p>
+          </div>
+        </div>
+
+        <div class="slides-grid">
+          <div class="slide slide--dark">
+            <div class="slide-bar"></div>
+            <div class="slide-top">
+              <span class="pill">PQC &amp; Business</span>
+              <span class="slide-num">01 / 05</span>
+            </div>
+            <div class="slide-body">
+              <h3 class="ar">البيانات المشفّرة اليوم قد تُفك <span style="color:#93C5FD;">بعد 5 سنوات</span>.</h3>
+              <p style="font-family:var(--font-ar);direction:rtl;text-align:right;">لماذا يجب على البنوك والشركات في مصر بدء التجهيز لعصر ما بعد الكوانتم الآن؟</p>
+            </div>
+            <div class="slide-foot">
+              <span style="display:flex;align-items:center;gap:7px;"><img src="assets/logo-light.png" alt="">A STARS</span>
+              <span>SWIPE →</span>
+            </div>
+          </div>
+
+          <div class="slide slide--frost">
+            <div class="slide-bar"></div>
+            <div class="slide-top">
+              <span class="pill pill--frost">Comparison</span>
+              <span class="slide-num">02 / 05</span>
+            </div>
+            <div class="slide-body">
+              <h3>Classical vs. <span style="color:#1D4ED8;">Post-Quantum</span></h3>
+              <div class="slide-mini-cards">
+                <div class="slide-mini-card">
+                  <strong>RSA &amp; ECC (Legacy)</strong>
+                  Vulnerable to Shor’s algorithm once fault-tolerant quantum computers arrive.
+                </div>
+                <div class="slide-mini-card slide-mini-card--dark">
+                  <strong>ML-KEM &amp; ML-DSA (NIST)</strong>
+                  Standardized lattice-based algorithms built for quantum resistance.
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span style="display:flex;align-items:center;gap:7px;"><img src="assets/logo-dark.png" alt="">A STARS</span>
+              <span>@astarslabs</span>
+            </div>
+          </div>
+
+          <div class="slide slide--frost">
+            <div class="slide-bar"></div>
+            <div class="slide-top">
+              <span class="pill pill--frost">HNDL Timeline</span>
+              <span class="slide-num">03 / 05</span>
+            </div>
+            <div class="slide-body">
+              <h3>How HNDL Works</h3>
+              <div class="slide-mini-cards">
+                <div class="slide-mini-card"><strong>01 · Today</strong>Adversaries capture encrypted traffic.</div>
+                <div class="slide-mini-card"><strong>02 · Archive</strong>Data stored cheaply for years.</div>
+                <div class="slide-mini-card slide-mini-card--dark"><strong>03 · Q-Day</strong>Decrypted retroactively once quantum matures.</div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span style="display:flex;align-items:center;gap:7px;"><img src="assets/logo-dark.png" alt="">A STARS</span>
+              <span>03 / 05</span>
+            </div>
+          </div>
+
+          <div class="slide slide--dark">
+            <div class="slide-bar"></div>
+            <div class="slide-top">
+              <span class="pill">Standards</span>
+              <span class="slide-num">04 / 05</span>
+            </div>
+            <div class="slide-body">
+              <div class="slide-big">FIPS 203</div>
+              <h3>ML-KEM is officially replacing legacy key exchange.</h3>
+              <p>Start with a CBOM inventory first — you cannot migrate cryptography you cannot see.</p>
+            </div>
+            <div class="slide-foot">
+              <span style="display:flex;align-items:center;gap:7px;"><img src="assets/logo-light.png" alt="">A STARS</span>
+              <span>allam4.github.io/astars</span>
+            </div>
+          </div>
+
+          <div class="slide slide--dark">
+            <div class="slide-bar"></div>
+            <div class="slide-top">
+              <span class="pill">Follow &amp; Read</span>
+              <span class="slide-num">05 / 05</span>
+            </div>
+            <div class="slide-body" style="text-align:center;">
+              <img src="assets/logo-light.png" style="width:68px;height:68px;margin:0 auto 20px;" alt="">
+              <h3>Quantum-safe readiness with A STARS.</h3>
+              <p>Full English &amp; Arabic technical briefs available on our website.</p>
+              <div style="margin-top:16px;font-family:var(--font-mono);font-size:0.76rem;color:#93C5FD;">allam4.github.io/astars</div>
+            </div>
+            <div class="slide-foot">
+              <span>IG: @astarslabs</span>
+              <span>LINKEDIN: A STARS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COPY & CSS TOKENS -->
+    <section class="bk-section" style="border-bottom:0;">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div>
+            <span class="pill">04 / Copy &amp; Design Tokens</span>
+            <h2>Ready-to-Paste Bios, Caption &amp; CSS</h2>
+          </div>
+        </div>
+        <div class="copy-grid">
+          <div class="copy-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Instagram Bio (Clean, no emojis)</strong>
+              <button class="btn btn-outline btn-sm" data-copy="ig-bio">Copy</button>
+            </div>
+            <pre id="ig-bio">Quantum-safe security & post-quantum cryptography
+Crypto discovery · Migration strategy · Egypt & MENA
+Briefs & updates ↓</pre>
+            <div style="font-size:0.8rem;color:var(--muted);">Website field (add from IG mobile app): <span class="mono" style="color:var(--accent-light);">https://allam4.github.io/astars/</span></div>
+          </div>
+
+          <div class="copy-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>LinkedIn Headline &amp; About</strong>
+              <button class="btn btn-outline btn-sm" data-copy="li-bio">Copy</button>
+            </div>
+            <pre id="li-bio">Headline:
+Quantum-Safe Security & Post-Quantum Cryptography | Crypto Discovery & Migration | Egypt & MENA
+
+About:
+A STARS is a quantum-safe security startup & educational hub based in Cairo, Egypt.
+We focus on post-quantum cryptography (NIST ML-KEM, ML-DSA, SLH-DSA), cryptographic discovery (CBOM), and practical migration strategies — published clearly in English and Arabic.</pre>
+          </div>
+
+          <div class="copy-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Launch Caption (Executive tone)</strong>
+              <button class="btn btn-outline btn-sm" data-copy="post-cap">Copy</button>
+            </div>
+            <pre id="post-cap">Quantum computers will not wait for multi-year migration cycles — and encrypted data captured today can be decrypted later (HNDL).
+
+A STARS builds quantum-safe readiness from Cairo, Egypt:
+• Post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA)
+• Cryptographic discovery & CBOM visibility
+• Practical migration strategies for real systems
+
+Read our English & Arabic briefs: https://allam4.github.io/astars/
+
+#PostQuantumCryptography #QuantumSecurity #CyberSecurity #PQC #EgyptTech</pre>
+          </div>
+
+          <div class="copy-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>CSS Tokens (Corporate v3.0)</strong>
+              <button class="btn btn-outline btn-sm" data-copy="css-tokens">Copy</button>
+            </div>
+            <pre class="mono-pre" id="css-tokens">:root {
+  --bg-dark: #0F172A;
+  --bg-dark-deep: #0B1220;
+  --surface-dark: #151E31;
+  --border-dark: #253147;
+  --bg-frost: #F8F9FB;
+  --surface-frost: #FFFFFF;
+  --ink-frost: #0F172A;
+  --accent: #1D4ED8;
+  --accent-light: #93C5FD;
+  --muted: #94A3B8;
+  --font-en: 'IBM Plex Sans', sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const PALETTE = [
+      { name: 'Executive Navy', hex: '#0F172A', use: 'Primary dark background' },
+      { name: 'Deep Navy', hex: '#0B1220', use: 'Contrast sections & footer' },
+      { name: 'Matte Slate', hex: '#151E31', use: 'Dark cards & executive panel' },
+      { name: 'Architectural White', hex: '#F8F9FB', use: 'Light educational slides' },
+      { name: 'Institutional Blue', hex: '#1D4ED8', use: 'Buttons & key accent rules' },
+      { name: 'Steel Blue', hex: '#93C5FD', use: 'Subtle dark-mode text accent' },
+      { name: 'Slate Border', hex: '#334155', use: 'Crisp structural borders' },
+      { name: 'Muted Slate', hex: '#94A3B8', use: 'Secondary captions & metadata' }
+    ];
+    const toast = document.getElementById('toast');
+    const pop = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toast.classList.remove('show'), 2000);
+    };
+    const copy = (txt) => navigator.clipboard.writeText(txt).then(() => pop('Copied: ' + txt.slice(0, 32)));
+
+    document.getElementById('swatches').innerHTML = PALETTE.map(c => `
+      <div class="swatch" data-hex="${c.hex}">
+        <div class="swatch-color" style="background:${c.hex};border-bottom:1px solid rgba(148,163,184,0.16);"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">${c.name}</div>
+          <div class="swatch-hex">${c.hex}</div>
+          <div class="swatch-use">${c.use}</div>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => copy(s.dataset.hex)));
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => copy(document.getElementById(btn.dataset.copy).textContent.trim()));
+    });
+  </script>
+</body>
+</html>

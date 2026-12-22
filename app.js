@@ -4,7 +4,7 @@
    ========================================================================== */
 
 const EMAIL_PLACEHOLDER = 'hello@astarslabs.com'; // Replace when you create your brand email
-const SITE_URL = 'https://astarslabs.pages.dev/';
+const SITE_URL = 'https://astars.vercel.app/';
 
 const I18N = {
   en: {
